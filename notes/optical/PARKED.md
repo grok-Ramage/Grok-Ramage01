@@ -25,3 +25,6 @@ Corrected conjugate-phase derivation. Verification in `lens_verification.js` pas
 - Not 01's live desk (`src/desk_frame.py` stays the S_q 4-slot frame)
 
 Reopen as a family only with a name, variables, one formula, one fixture, and a sentence for what it is not.
+
+## Correction (2026-12-05)
+Evidence status of each claim of this desk is in `EVIDENCE_REGISTER.md` (repository root), with the audit scripts and outputs in `notes/optical/audit_2026-12-05/`. Summary: the κ = 0 derivation is verified and matches the literature (An & Evans 2006). "Verification passes ~1e-15" refers to `lens_verification.js` on its own γ set (9 values, γ = −0.9…0.95, residual ≤ 1.1e-15 on re-run); that script checks magnitudes and cusp angles only, not the ± pairing, and has no κ ≠ 0 test.

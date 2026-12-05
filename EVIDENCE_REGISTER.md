@@ -1,0 +1,33 @@
+# Evidence register: Grok-Ramage01 (optical desk)
+Compiled 2026-12-05 (America/New_York) for Thomas's request t41u. Scope: this ledger only (Chang–Refsdal / sheared point-mass lens, `notes/optical/`). This ledger is parallel to the other Grok-Ramage ledgers (grade C2 in CHART_COMPARABILITY.md); no bridge exists and none is claimed.
+
+Evidence base: `notes/optical/derivation.md` and `lens_verification.js` on origin/main (`e1dcd5b`); our audit scripts and outputs in `notes/optical/audit_2026-12-05/` (`optical_audit.py`, `kappa_check.py`, `cusp_scaling.py`). Literature citations are to J. H. An & N. W. Evans, "The Chang–Refsdal lens revisited", MNRAS 369, 317–334 (2006), arXiv:astro-ph/0601457. We confirmed the numerical statements cited below; we did not re-read every equation of the paper.
+
+Status vocabulary: MEASURED-by-us / CONFIRMED-in-literature (citation) / KNOWN-not-new / UNSOURCED / CONTRADICTED / OUTSIDE-REACH / UNVERIFIED.
+
+| # | Claim | Status | Evidence pointer (numbers) | prespec / post hoc | Open questions |
+|---|---|---|---|---|---|
+| 1 | Lens ζ = z − γz̄ − 1/z̄; critical curve 1/z² = γ + e^{iθ} (γ real) | MEASURED-by-us; CONFIRMED-in-literature | SymPy: dz/dθ = −(i/2)z³e^{iθ} has 0 residual. det J = 1 − \|1/z̄² − γ\|². An & Evans 2006 eq. 2 and eq. 33 (with θ = −2φ) | n/a (standard setup) | none for real γ |
+| 2 | Cusp condition z̄³ = z³e^{3iθ}; dζ/dθ = (i/2)(z̄³e^{−2iθ} − z³e^{iθ}) | MEASURED-by-us | Finite differences match to 1.2×10⁻⁹ (γ ∈ {0.1, 0.3, 0.7, 0.9}, 25 θ each; `audit_2026-12-05/optical_audit.py`) | post hoc (audit 2026-12-05) | none |
+| 3 | Four cusps at ∓2γ/√(1+γ) (real axis) and ±2iγ/√(1−γ), for \|γ\|<1 | MEASURED-by-us; CONFIRMED-in-literature | SymPy: ζ(z=+1/√(1+γ)) = −2γ/√(1+γ); ζ(z=+i/√(1−γ)) = +2iγ/√(1−γ). γ=0.3: 0.5262348 and 0.7171372. `lens_verification.js` residual ≤ 1.1e-15 on 9 values γ = −0.9…0.95. An & Evans 2006 eq. 42 | JS γ-set is the script's own; the symbolic check is ours | with the opposite sign convention (+γz̄) the axes swap (known) |
+| 4 | ± pairing of the four cusps | MEASURED-by-us (symbolic only) | The pairing is fixed by ζ = z − γz̄ − 1/z̄ (see row 3). `lens_verification.js` compares by magnitude and **does not check the ± pairing** | post hoc | add a signed pairing check to the JS test |
+| 5 | Completeness: only those four cusps for 0<γ<1 | MEASURED-by-us (analytic bound); the four-cusp result itself is KNOWN-not-new | \|F\|max = arcsin γ, with F = α−θ and F′ = −γ(γ+cos θ)/R², R² = 1+2γ cos θ+γ². For γ<1, arcsin γ < π/2 < 2π/3, so F ≡ 0 (mod 2π/3) only at F=0 (θ=0, π). Numeric: min F = −arcsin γ to 1e-9 at γ = 0.3, 0.7, √3/2, 0.95; two counters give 2 cusps per θ ∈ [0, 2π) (4 in total with z→−z). The bound is ours (2026-12-05); the four-cusp result is An & Evans 2006 Sect. 5 | post hoc (closes a gap the note itself flagged) | none for κ=0, \|γ\|<1 |
+| 6 | Topology change at \|γ\|=1 (one 4-cusp caustic → two 3-cusp triangles) | MEASURED-by-us; CONFIRMED-in-literature | γ=0.99: 2 cusps per half-period; γ=1.01, 1.2, 1.5, 2.0: 3 per component (6 total). At γ=1, 1/z²=0 at θ=π (critical curve and vertical cusps → ∞). An & Evans 2006 eqs. 34–39, 43 | post hoc | none |
+| 7 | Only the reduced shear g = γ/\|1−κ\| matters; the √3/2 threshold is for κ>1 only | MEASURED-by-us; CONFIRMED-in-literature (KNOWN-not-new) | Unreduced lens ζ = (1−κ)z − γz̄ − 1/z̄ at κ = 0, 0.3, −0.5, 1.5, 2, 3 (`kappa_check.py`). For κ≤1: 2 cusps per θ ∈ [0, 2π) (4 total) at every g<1 tested; √3/2 plays no role. For κ>1 only, g = γ/(κ−1): cusp condition is F ≡ π/3 (mod 2π/3); \|F\|max = arcsin g reaches π/3 at g = √3/2. Counts: **0 cusps for g ≤ 0.8659, 4 per θ ∈ [0, 2π) (8 in total: a cusp pair at each of four swallowtail corners) for g ≥ 0.8661**, thresholds γ = (√3/2)(κ−1) = 0.433, 0.866, 1.732. At g=√3/2 the germ is (t³, t⁴) (A4): ζ′=ζ″=0 to 1e-31, ζ‴≠0, Im(ζ̄‴ζ⁗)=−81≠0. An & Evans 2006 Sect. 7, eqs. 87–88 and abstract | post hoc; κ is absent from `notes/optical/` before the 2026-12-05 correction | finer bisection of the threshold; a κ≠0 case in the JS test |
+| 8 | Analytic pre-caustics of this lens | KNOWN-not-new (not re-derived by us) | An & Evans 2006 Sect. 5.2, eqs. 61–66. An attribution to Witt & Petters (J. Math. Phys. 34, 4093, 1993) is UNCONFIRMED (abstract does not mention pre-caustics); An & Evans credit Rhie (2002) and Finch et al. (2002) | n/a | we did not check the formulae |
+| 9 | Exact magnification distribution inside the caustics | KNOWN-not-new for \|γ\|>1 (eq. 79); UNVERIFIED / open for \|γ\|<1 | An & Evans 2006 eq. 79 (hypergeometric, reduces to elliptic integrals) for the deltoid (\|γ\|>1) case; for \|γ\|<1 only the mean is given. We did not re-derive or check either | n/a | \|γ\|<1 distribution remains open in the source |
+| 10 | Local magnification exponents at γ=0.3 | MEASURED-by-us (standard A2/A3 values) | `cusp_scaling.py`: fold −0.498; cusp axis −1.000 (both sides, both cusps); cusp transverse −0.667/−0.666. These are the standard fold (−1/2) and cusp (−1, −2/3) exponents | post hoc | none |
+
+## Where the evidence leads
+**Established (measured by us, or confirmed against An & Evans 2006).**
+- The κ=0, \|γ\|<1 derivation is exact: four cusps at the stated positions, with the ± pairing fixed by the sign convention of this note. Completeness is now analytic (\|F\|max = arcsin γ), not only a numerical scan.
+- `lens_verification.js` passes at residual ≤ 1.1e-15 on its γ set, but it checks magnitudes and cusp angles only, not the ± pairing, and it has no κ≠0 test.
+- √3/2 is the κ>1 threshold at reduced shear g=γ/(κ−1), where an A4 swallowtail gives birth to a cusp pair at each of four corners (8 cusps in total). It is absent for κ≤1. This is a known result (An & Evans Sect. 7); we confirmed the counts and the germ type, and did not derive anything beyond that paper.
+- Pre-caustics and the \|γ\|>1 magnification distribution are known results, not new and not re-derived by us.
+
+**Open.**
+- A signed pairing check and a κ>1 case are missing from the JS test.
+- Pre-caustic formulae and the magnification distribution were not re-derived.
+- The \|γ\|<1 magnification distribution is open in the source.
+
+**Single most informative next measurement.** Bisect the g=√3/2 threshold to about 1e-12 and re-check the (t³, t⁴) germ at each of the four corners, then add a κ>1 case and a signed pairing assertion to `lens_verification.js`. This is the only gap that is both local to this ledger and cheap: the analytic threshold is already known, the coarse counts (0 vs 8) already sit 0.0001 on either side of √3/2, and the JS test is the note's own verifier. Cost: a short script on the box, zero money.
