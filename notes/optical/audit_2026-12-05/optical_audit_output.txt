@@ -1,0 +1,61 @@
+== 1. SymPy checks (kappa=0, s=1) ==
+dz/dtheta + (i/2) z^3 e^{i th} simplifies to: 0
+max |numeric dzeta/dtheta - (i/2)(zb^3e^{-2ith}-z^3e^{ith})| over gamma in {.1,.3,.7,.9}, 25 theta each: 1.169801998421241e-09
+zeta(z=+1/sqrt(1+g)) = -2*gamma/sqrt(gamma + 1)
+zeta(z=+i/sqrt(1-g)) = 2*I*gamma/sqrt(1 - gamma)
+direct zeta(z=x real): -gamma*zr + zr - 1/zr   direct zeta(z=i y): I*(zr**2*(gamma + 1) - 1)/zr
+Alt convention zeta = z + g zb - 1/zb: x-cusp at z=1/sqrt(1-g): 2*gamma/sqrt(1 - gamma) ; y-cusp at z=i/sqrt(1+g): -2*I*gamma/sqrt(gamma + 1)
+gamma=0.3: 2g/sqrt(1+g)= 0.5262348115842175  2g/sqrt(1-g)= 0.7171371656006362
+
+== 2. Cusp counting. Cusp <=> d zeta/dtheta = 0 <=> 3(alpha-theta) = (0 if s>0 else pi) mod 2pi ==
+(reduced variables: 1/w^2 = g + e^{i th}, g=gamma/|s|; s>0 map zeta=w-g wb-1/wb, s<0 map zeta=-(w+g wb+1/wb))
+     g | s>0 cusps (param-only, N=400k) | direct | s<0 cusps (param) | direct   [counts on theta in [0,2pi); for g<1 the other half is z->-z (x2)]
+0.1000 |   2 |   2 |   0 |   0
+0.3000 |   2 |   2 |   0 |   0
+0.5000 |   2 |   2 |   0 |   0
+0.7000 |   2 |   2 |   0 |   0
+0.8000 |   2 |   2 |   0 |   0
+0.8500 |   2 |   2 |   0 |   0
+0.8659 |   2 |   2 |   0 |   0
+0.8661 |   2 |   2 |   4 |   4
+0.8700 |   2 |   2 |   4 |   4
+0.9000 |   2 |   2 |   4 |   4
+0.9500 |   2 |   2 |   4 |   4
+0.9900 |   2 |   2 |   4 |   4
+1.0100 |   3 |   3 |   3 |   3
+1.2000 |   3 |   3 |   3 |   3
+1.5000 |   3 |   3 |   3 |   3
+2.0000 |   3 |   3 |   3 |   3
+sqrt(3)/2 = 0.8660254037844386
+
+== 3. max|F| analytic: F'(theta)=0 <=> cos(theta)=-g, F = -arcsin(g) (theta in (0,pi)) ==
+F at extremum = acos(g)-pi/2 = acos(g) - pi/2  (== -asin(g))
+g=0.300000: numeric min F=-0.304692654  -asin(g)=-0.304692654  (pi/3=1.047197551, pi/2=1.570796)
+g=0.700000: numeric min F=-0.775397497  -asin(g)=-0.775397497  (pi/3=1.047197551, pi/2=1.570796)
+g=0.866025: numeric min F=-1.047197551  -asin(g)=-1.047197551  (pi/3=1.047197551, pi/2=1.570796)
+g=0.950000: numeric min F=-1.253235898  -asin(g)=-1.253235898  (pi/3=1.047197551, pi/2=1.570796)
+F=-pi/3 reached iff asin(g)>=pi/3 <=> g>=sin(pi/3)=sqrt(3)/2 ; F=-2pi/3 never for g<1 since asin(g)<pi/2<2pi/3
+
+== 4. Threshold in (gamma,kappa): s<0 (kappa>1): gamma = (sqrt3/2)(kappa-1);  s>0 (kappa<1): no sqrt3/2 threshold, only gamma=1-kappa ==
+
+== 5. Local type at g=sqrt3/2, s<0: expand zeta(theta) at the degenerate root ==
+d^1zeta/dtheta^1 at theta=5pi/6, g=sqrt3/2, s<0: (-1.83670992316e-40 + 0.0j)
+d^2zeta/dtheta^2 at theta=5pi/6, g=sqrt3/2, s<0: (-6.97762905264e-32 - 1.86965006974e-32j)
+d^3zeta/dtheta^3 at theta=5pi/6, g=sqrt3/2, s<0: (7.09807621135 + 1.90192378865j)
+d^4zeta/dtheta^4 at theta=5pi/6, g=sqrt3/2, s<0: (95.0596004384 + 14.0596004384j)
+=> zeta'=zeta''=0 and zeta''' != 0, zeta'''' not parallel to zeta''' ? cross(z3,z4) = -81.0
+(control) s>0 theta=0 (ordinary cusp) derivs 1,2,3: ['(0.0 - 4.2208396e-70j)', '(0.27310397 + 0.0j)', '(-2.1895289e-47 - 0.27310397j)']
+
+== 6. Self-intersections of the theta in [0,2pi) caustic arc (half curve; other half is its point reflection) ==
+s>0 g=0.5: self-crossings of half-caustic = 0
+s>0 g=0.8: self-crossings of half-caustic = 0
+s>0 g=0.86: self-crossings of half-caustic = 0
+s>0 g=0.87: self-crossings of half-caustic = 0
+s>0 g=0.9: self-crossings of half-caustic = 0
+s>0 g=0.95: self-crossings of half-caustic = 0
+s<0 g=0.5: self-crossings of half-caustic = 0
+s<0 g=0.8: self-crossings of half-caustic = 0
+s<0 g=0.86: self-crossings of half-caustic = 0
+s<0 g=0.87: self-crossings of half-caustic = 2
+s<0 g=0.9: self-crossings of half-caustic = 2
+s<0 g=0.95: self-crossings of half-caustic = 2

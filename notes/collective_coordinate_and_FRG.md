@@ -1,5 +1,8 @@
 # Collective coordinate for the cusp ledger and FRG extraction of curvature
 
+> **Correction (2026-12-05):** this file is a copy of a note that now lives in the dedicated cusp-ledger repository (see `notes/YM-cusp-ledger-pointer.md`) and is not maintained here. Its statements that a<0 is "recorded" for lattice Wilson-loop distributions, and that the FRG a<0 is a result, are corrected in that repository's `EVIDENCE_REGISTER.md` and notes: the FRG a<0 is only a qualitative reading of one figure (no number), and our own lattice measurements give a>0 for the loops we reached (R ≤ 4, β ≤ 6, L ≤ 12). Treat the statements below as UNVERIFIED in this repository.
+
+
 ## 1. Precise definition of the collective coordinate \(x\)
 
 The collective coordinate used by the consistency ledger is a centred, gauge-invariant scalar functional of the connection (or of the link variables on the lattice). It is defined so that the push-forward of the stochastic (or lattice) measure onto \(x\) yields an effective potential whose second derivative at the origin is the coefficient \(a\).
