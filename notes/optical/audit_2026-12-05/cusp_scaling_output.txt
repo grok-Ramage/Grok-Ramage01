@@ -1,0 +1,8 @@
+horizontal cusp +x   axis outward (+x)    n_images=[2] slope of max single-image mu vs d = -1.000
+horizontal cusp +x   axis inward (-x)     n_images=[4] slope of max single-image mu vs d = -1.000
+horizontal cusp +x   transverse (+i)      n_images=[2] slope of max single-image mu vs d = -0.667
+vertical cusp +iy    axis outward (+i)    n_images=[2] slope of max single-image mu vs d = -1.000
+vertical cusp +iy    axis inward (-i)     n_images=[4] slope of max single-image mu vs d = -1.000
+vertical cusp +iy    transverse (+1)      n_images=[2] slope of max single-image mu vs d = -0.666
+fold at theta=1.0 side +1 n_images=[4] slope = -0.498
+fold at theta=1.0 side -1 n_images=[2] slope = -0.000
