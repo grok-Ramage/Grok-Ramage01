@@ -1,6 +1,6 @@
 # Collective coordinate for the cusp ledger and FRG extraction of curvature
 
-> **Correction (2026-12-05):** this file is a copy of a note that now lives in the dedicated cusp-ledger repository (see `notes/YM-cusp-ledger-pointer.md`) and is not maintained here. Its statements that a<0 is "recorded" for lattice Wilson-loop distributions, and that the FRG a<0 is a result, are corrected in that repository's `EVIDENCE_REGISTER.md` and notes: the FRG a<0 is only a qualitative reading of one figure (no number), and our own lattice measurements give a>0 for the loops we reached (R ≤ 4, β ≤ 6, L ≤ 12). Treat the statements below as UNVERIFIED in this repository.
+> **Correction (2026-12-05):** this file is a copy of a note that now lives in the dedicated cusp-ledger repository (see `notes/YM-cusp-ledger-pointer.md`) and is not maintained here. Its statements that a<0 is "recorded" for lattice Wilson-loop distributions, and that the FRG a<0 is a result, are corrected in that repository's `EVIDENCE_REGISTER.md` and notes: the FRG a<0 is only a qualitative reading of one figure (no number), ~~and our own lattice measurements give a>0 for the loops we reached (R ≤ 4, β ≤ 6, L ≤ 12).~~ and that repository now labels the fixed-origin sign question ILL-POSED AS STATED; no lattice result is carried into this repository (C2). *(Correction 2026-12-06)* Treat the statements below as UNVERIFIED in this repository.
 
 
 ## 1. Precise definition of the collective coordinate \(x\)
